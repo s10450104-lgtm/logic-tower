@@ -22,7 +22,8 @@ const crypto = require('crypto');
 const { spawn } = require('child_process');
 
 const WEB_ROOT = path.resolve(__dirname, '..', 'web');
-const HOST = '127.0.0.1';
+const LAN_MODE = process.argv.includes('--lan');
+const HOST = LAN_MODE ? '0.0.0.0' : process.env.HOST || '127.0.0.1';
 const BASE_PORT = Number(process.env.PORT) || 47200;
 const MAX_PORT = BASE_PORT + 40;
 
@@ -764,6 +765,19 @@ function openBrowser(url) {
   }
 }
 
+function getLanAddresses() {
+  const list = [];
+  const interfaces = os.networkInterfaces();
+  for (const [name, entries] of Object.entries(interfaces)) {
+    for (const entry of entries || []) {
+      if (entry.family === 'IPv4' && !entry.internal) {
+        list.push({ name, address: entry.address });
+      }
+    }
+  }
+  return list;
+}
+
 async function start() {
   let port = BASE_PORT;
 
@@ -784,7 +798,7 @@ async function start() {
     process.exit(1);
   }
 
-  const url = `http://${HOST}:${port}/`;
+  const url = `http://127.0.0.1:${port}/`;
   const gpp = await getCompiler();
   const pty = getPty();
 
@@ -793,7 +807,20 @@ async function start() {
   console.log('  │        無限邏輯之塔 · 練習模式已啟動         │');
   console.log('  └──────────────────────────────────────────────┘');
   console.log('');
-  console.log(`  網址：${url}`);
+  console.log(`  本機網址：${url}`);
+  if (LAN_MODE) {
+    const addresses = getLanAddresses();
+    if (addresses.length) {
+      console.log('  區域網路（同一 Wi-Fi 的其他裝置可用）：');
+      for (const item of addresses) {
+        console.log(`    http://${item.address}:${port}/   （${item.name}）`);
+      }
+      console.log('  通常家用的 Wi-Fi 是 192.168.x.x 那一組。');
+    } else {
+      console.log('  區域網路：找不到可用的 IPv4 位址');
+    }
+    console.log('  若 Windows 防火牆詢問，請允許 Node.js 的私人網路存取。');
+  }
   console.log(`  編譯器：${gpp ? gpp.banner : '找不到 g++（只能寫程式，無法執行）'}`);
   console.log(`  互動終端機：${pty ? '可用（支援 _getch / cls）' : '不可用'}`);
   console.log('');

@@ -797,8 +797,7 @@ int main()
       return;
     }
 
-    const localHosts = ['localhost', '127.0.0.1', '::1', '[::1]'];
-    if (!localHosts.includes(location.hostname)) {
+    if (/(^|\.)github\.io$/.test(location.hostname)) {
       setRunAvailability(
         false,
         '線上展示版：可看題目、寫程式與下載 .cpp。要直接執行，請在本機用「啟動無限邏輯之塔.bat」開啟。'
@@ -819,7 +818,7 @@ int main()
     } catch {
       setRunAvailability(
         false,
-        '沒有連上本機編譯伺服器。請用「啟動無限邏輯之塔.bat」開啟，才能直接執行。'
+        '沒有連上本機編譯伺服器。請確認「啟動無限邏輯之塔.bat」的視窗還開著；若用手機連線，請確認和電腦在同一個 Wi-Fi。'
       );
     }
   }
