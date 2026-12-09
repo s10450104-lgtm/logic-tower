@@ -1,0 +1,27 @@
+# Visual Studio 建置產物
+.vs/
+Debug/
+Release/
+x64/
+*.user
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+*.recipe
+*.log
+
+# MSBuild 產生的暫存資料夾
+無限之塔 (Th.*/
+無限邏輯之塔 (.*/
+
+# 本機相依套件（需要時在 tools/ 執行 npm install）
+tools/node_modules/
+node_modules/
+
+# 其他
+.DS_Store
+Thumbs.db

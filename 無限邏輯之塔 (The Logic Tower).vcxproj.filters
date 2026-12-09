@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="標頭檔">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="資源檔">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="01_密碼之塔%28Cipher Tower%29">
+      <UniqueIdentifier>{7412265e-0fe3-43f7-bbbf-3191eff5c11c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02_智慧之塔 %28Wisdom Tower%29">
+      <UniqueIdentifier>{dbfedc98-2d8e-4bed-8a7f-1cecf151108d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03_試煉之塔 %28Trial Tower%29">
+      <UniqueIdentifier>{b0cc04f1-2046-4b7c-8ab4-e3969fce69e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04_資料之塔 %28Data Tower%29">
+      <UniqueIdentifier>{be81c397-7d99-487d-b3d8-19eec2e11134}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="05_邏輯之塔 %28Logic Tower%29">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="關卡08---隱藏的寶藏座標.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡09---無面者軍團.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡10---黃金探測器.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡11---冒險者的背包.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡13---函式的覺醒.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡01---戰鬥數據分析師.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡03---公會長的傷害驗收.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡04---哥布林路邊攤.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡02---皇家騎士團的木頭人.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡05---貪婪的冒險者.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡06---緊急治療.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡07---傳說武器店.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡08---勇者的地下城.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡09---競技場百人斬.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡10---無盡的死鬥.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡11---永不打烊的黑市.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡12---地下城戰鬥系統.cpp">
+      <Filter>03_試煉之塔 %28Trial Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="特殊節日---程式碼構築的聖誕樹.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡01---皇家建築師.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡02---構築「晶體護盾」.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡03---崩塌之塔.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡04---結界術.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡05---十字封印.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡06---虛空棋盤.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡07---虛空之眼.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡08---迴旋蛇紋.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡09---鏡像迴廊.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡01---鐵匠鋪的集體強化.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡02---煉金術師的庫存盤點.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡03---地圖鏡像轉移.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡04---空間折疊.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡05---輸送帶.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡06---勇者的座標.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡07---推石巨人.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡07---貪婪的轉蛋機.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡01---質數哨塔.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡02---審判之眼.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡03---煉金術的等價交換.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡04---雙子星的羈絆.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡05---命運的骰子.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡06---心靈感應寶箱.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡01---上鎖的門.cpp">
+      <Filter>01_密碼之塔%28Cipher Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡02---凱薩的加密盤.cpp">
+      <Filter>01_密碼之塔%28Cipher Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡03---變身擴音器.cpp">
+      <Filter>01_密碼之塔%28Cipher Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡04---皇家守衛的通關密語.cpp">
+      <Filter>01_密碼之塔%28Cipher Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡05---逆轉之鏡.cpp">
+      <Filter>01_密碼之塔%28Cipher Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡10---倒立金字塔.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡11---十字封印%28升級版%29.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡12---虛空棋盤%28升級版%29.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡13---絕對防禦結界.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡14---封印的牢籠.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡15---時之沙漏.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡16---喚醒水晶核心.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡17---虛空之核.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡12---哥布林商人的戰利品清單.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡13---守城戰的傷亡統計.cpp">
+      <Filter>04_資料之塔 %28Data Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡08---祭司的雙重過濾.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡09---神祕的公會密碼.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡10---冒險者的鑑定報告.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡18---虛空之核的餘震.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡19---虛空的幾何諧振.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡20---虛空共鳴的階梯.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡21---虛空的倒影池.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡22---虛空的數字沙漏 (正式版).cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡23---虛空的旋轉羅盤.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡24---虛空的蛇行波紋.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡25---虛空的垂直蛇行.cpp">
+      <Filter>05_邏輯之塔 %28Logic Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡11---時光神殿的刻印.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡12---商會的金幣算盤.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡12-B---星際商人的百進位條碼.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡13---時空局的平移引擎.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡14---全知者的永恆星曆.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡15---光棍數的點名儀式.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡16---平衡之秤.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡17---迴文之鏡：結構拆解.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡18---命運之手.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡19---搓牌之域.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡20---座標之軌.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡21---防疫圓桌的卡特蘭防線.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡22---背號掃描機.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡23---數字翻轉引擎.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡24---絕對平衡的魔力核心.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡25---尋找雙魔石的「共鳴頻率」.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡26---雙子連鎖法陣.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡27---魔石鑑定所.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡28---鏡像迴廊.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡29---皇家尋跡羅盤.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡30---秩序系魔法：氣泡排序法.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡31---暗影符文探測器.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+    <ClCompile Include="關卡32---真實之鏡.cpp">
+      <Filter>02_智慧之塔 %28Wisdom Tower%29</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
