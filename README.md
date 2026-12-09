@@ -4,7 +4,9 @@
 
 ## 線上展示（用手機或其他電腦看）
 
-<https://s10450104-lgtm.github.io/logic-tower/>
+網站：<https://s10450104-lgtm.github.io/logic-tower/>
+
+原始碼：<https://github.com/s10450104-lgtm/logic-tower>
 
 線上版可以看題目、搜尋、收藏、寫程式與下載 `.cpp`，進度也會存在該裝置的瀏覽器。
 「執行」與「互動執行」需要本機的 `g++` 與伺服器，所以要在自己的電腦上用下面的方式開啟。
@@ -88,9 +90,16 @@ web/
 tools/
   build-data.js       題庫建置腳本
   judge-server.js     本機編譯／執行／互動終端機伺服器
+  publish-pages.bat   把 web/ 發布到 gh-pages（更新線上版）
   node_modules/       離線相依套件（node-pty、xterm）
 啟動無限邏輯之塔.bat   啟動練習模式
 ```
+
+## 更新線上版
+
+修改 `web/` 之後，執行 `tools\publish-pages.bat`，會把最新網站推到 `gh-pages` 分支；約一分鐘後 <https://s10450104-lgtm.github.io/logic-tower/> 就會更新。
+
+`tools/node_modules`、Visual Studio 的 `.vs`／`x64`／`Debug` 與建置暫存檔都已排除在 Git 之外，不會被上傳。
 
 ## 關於「92 個檔案、32 層、90 道題」
 
