@@ -2025,3 +2025,195 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- 測資面板與程式碼分頁 ---------- */
+
+.code-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.code-tab {
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.code-tab:hover {
+  color: var(--text);
+}
+
+.code-tab.is-active {
+  background: rgba(232, 198, 106, 0.14);
+  color: var(--gold-strong);
+}
+
+.code-section__actions {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.tests {
+  margin-top: 12px;
+  padding: 12px 13px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.tests__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tests__head .section-title {
+  margin-bottom: 0;
+}
+
+.tests__tools {
+  display: flex;
+  gap: 6px;
+}
+
+.tests__samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.test-chip {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.test-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.test-chip.is-active {
+  border-color: rgba(232, 198, 106, 0.5);
+  background: rgba(232, 198, 106, 0.14);
+  color: var(--gold-strong);
+}
+
+.tests__note {
+  margin: 9px 0 0;
+  color: var(--text-dim);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.tests__label {
+  display: block;
+  margin: 11px 0 6px;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.tests textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: #060a13;
+  color: #d6e0f5;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.tests textarea:focus {
+  border-color: rgba(232, 198, 106, 0.42);
+}
+
+.tests textarea::placeholder {
+  color: #4b5875;
+}
+
+.tests__verdict {
+  margin: 9px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tests__verdict.is-pass {
+  color: #7ef0d5;
+}
+
+.tests__verdict.is-fail {
+  color: #fb7185;
+}
+
+.tests__expected {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #060a13;
+}
+
+.tests__expected summary {
+  padding: 8px 11px;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tests__expected pre {
+  margin: 0;
+  padding: 10px 11px 12px;
+  overflow: auto;
+  max-height: 220px;
+  border-top: 1px solid var(--line);
+  color: #c8d3e8;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+@media (max-width: 640px) {
+  .code-section__head {
+    flex-wrap: wrap;
+  }
+
+  .code-section__actions .btn {
+    flex: 1 1 auto;
+  }
+}

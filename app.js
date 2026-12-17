@@ -18,6 +18,8 @@
   const categories = DATA.categories;
   const total = problems.length;
   const VALID_IDS = new Set(problems.map((p) => p.id));
+  const TESTS = window.LOGIC_TOWER_TESTS || {};
+  const TESTGEN = window.LOGIC_TOWER_TESTGEN;
 
   const STORAGE = {
     progress: 'logic-tower-progress-v1',
@@ -50,6 +52,10 @@ int main()
   let activeModalId = null;
   let lastFocused = null;
   let toastTimer = 0;
+  let codeTab = 'reference';
+  let activeSample = -1;
+  let activeSampleOutput = '';
+  let suppressStdinReset = false;
 
   let runAvailable = false;
   let running = false;
@@ -96,12 +102,23 @@ int main()
     modalCode: $('#modal-code'),
     codeWrap: $('#code-wrap'),
     codeSource: $('#code-source'),
+    codeTabs: $('#code-tabs'),
     toggleCode: $('#toggle-code'),
     copyCode: $('#copy-code'),
+    loadCode: $('#load-code'),
+    downloadOriginal: $('#download-original'),
+    importCode: $('#import-code'),
+    importFile: $('#import-file'),
     editor: $('#code-editor'),
     editorGutter: $('#editor-gutter'),
-    stdinBox: $('#stdin-box'),
     stdinInput: $('#stdin-input'),
+    testSamples: $('#test-samples'),
+    testsNote: $('#tests-note'),
+    randomTest: $('#random-test'),
+    clearTest: $('#clear-test'),
+    testVerdict: $('#test-verdict'),
+    expectedBox: $('#expected-box'),
+    expectedOutput: $('#expected-output'),
     runCode: $('#run-code'),
     runInteractive: $('#run-interactive'),
     runLabel: $('#run-label'),
@@ -110,7 +127,6 @@ int main()
     terminalMount: $('#terminal-mount'),
     terminalStatus: $('#terminal-status'),
     terminalStop: $('#terminal-stop'),
-    loadSolution: $('#load-solution'),
     downloadCode: $('#download-code'),
     clearCode: $('#clear-code'),
     output: $('#output'),
@@ -490,17 +506,18 @@ int main()
       .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
       .join('');
 
-    // 程式碼預設收合
-    const displayCode = p.solution || p.code;
+    // 程式碼區（參考解答／原始檔）
+    codeTab = 'reference';
     els.codeWrap.hidden = true;
     els.toggleCode.setAttribute('aria-expanded', 'false');
     els.toggleCode.textContent = '顯示程式碼';
     els.copyCode.hidden = true;
     els.modalCode.innerHTML = '';
     delete els.modalCode.dataset.highlighted;
-    els.codeSource.textContent = `來源：${p.file} · ${p.encoding} 編碼 · ${displayCode.split('\n').length} 行${p.solutionExtracted ? ' · 已自動去除外層註解' : ''}`;
 
     loadDraft(p);
+    renderTests(p);
+    renderCode(p);
 
     syncModalActions(p);
 
@@ -768,7 +785,13 @@ int main()
     const savedStdin = stdinStore[p.id];
     els.stdinInput.value = typeof savedStdin === 'string' ? savedStdin : '';
 
-    els.stdinBox.open = Boolean(els.stdinInput.value.trim());
+    activeSample = -1;
+    activeSampleOutput = '';
+    els.testVerdict.hidden = true;
+    els.expectedBox.hidden = true;
+    els.expectedBox.open = false;
+    els.expectedOutput.textContent = '';
+
     els.editor.scrollTop = 0;
     updateGutter();
     syncGutterScroll();
@@ -787,6 +810,207 @@ int main()
     window.clearTimeout(codeSaveTimer);
     codeSaveTimer = window.setTimeout(saveDraftNow, 250);
   }
+
+  /* ---------- 測資與程式碼來源 ---------- */
+
+  function currentCodeText(p) {
+    if (!p) return '';
+    return codeTab === 'reference' ? p.reference || p.solution || p.code : p.code;
+  }
+
+  function normalizeOutput(text) {
+    return String(text || '')
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map((line) => line.replace(/[ \t]+$/g, ''))
+      .join('\n')
+      .replace(/\n+$/g, '');
+  }
+
+  function renderTests(p) {
+    const entry = TESTS[p.id] || null;
+    const samples = (entry && Array.isArray(entry.samples) && entry.samples) || [];
+    const gen = entry && entry.gen;
+    const interactive = needsInteractive(p.reference || p.solution || p.code);
+
+    els.testSamples.innerHTML = '';
+    els.testSamples.hidden = !samples.length;
+
+    samples.forEach((sample, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'test-chip';
+      button.dataset.sample = String(index);
+      button.textContent = sample.name || `範例 ${index + 1}`;
+      els.testSamples.appendChild(button);
+    });
+
+    const canRandom = Boolean(
+      gen && gen.type !== 'none' && gen.type !== 'interactive' && TESTGEN && !interactive
+    );
+    els.randomTest.disabled = !canRandom;
+
+    let note = '';
+    if (interactive) {
+      note = '這題是即時互動遊戲，請按「互動執行」用鍵盤玩，不適用一般測資。';
+    } else if (!samples.length && !canRandom) {
+      note = '這題目前沒有預設測資，可以直接在下方輸入自訂測資。';
+    }
+    els.testsNote.textContent = note;
+    els.testsNote.hidden = !note;
+
+    els.testVerdict.hidden = true;
+    els.expectedBox.hidden = true;
+    els.expectedBox.open = false;
+    els.expectedOutput.textContent = '';
+    activeSample = -1;
+    activeSampleOutput = '';
+  }
+
+  function updateSampleChips() {
+    els.testSamples.querySelectorAll('[data-sample]').forEach((chip) => {
+      chip.classList.toggle('is-active', Number(chip.dataset.sample) === activeSample);
+    });
+  }
+
+  function applySample(index) {
+    const p = activeProblem();
+    const entry = p && TESTS[p.id];
+    const sample = entry && entry.samples && entry.samples[index];
+    if (!sample) return;
+
+    activeSample = index;
+    activeSampleOutput = sample.output || '';
+    suppressStdinReset = true;
+    els.stdinInput.value = sample.input || '';
+    suppressStdinReset = false;
+
+    updateSampleChips();
+    saveDraftLater();
+    els.testVerdict.hidden = true;
+
+    if (activeSampleOutput) {
+      els.expectedOutput.textContent = activeSampleOutput.replace(/\r\n/g, '\n');
+      els.expectedBox.hidden = false;
+      els.expectedBox.open = false;
+    } else {
+      els.expectedBox.hidden = true;
+    }
+  }
+
+  function randomTest() {
+    const p = activeProblem();
+    const entry = p && TESTS[p.id];
+    const spec = entry && entry.gen;
+    if (!p || !spec || !TESTGEN || spec.type === 'none' || spec.type === 'interactive') return;
+
+    const input = TESTGEN.make(spec, Math.random);
+    activeSample = -1;
+    activeSampleOutput = '';
+    suppressStdinReset = true;
+    els.stdinInput.value = input;
+    suppressStdinReset = false;
+
+    updateSampleChips();
+    saveDraftLater();
+    els.testVerdict.hidden = true;
+    els.expectedBox.hidden = true;
+    els.expectedBox.open = false;
+    toast('已產生隨機測資');
+  }
+
+  function clearTest() {
+    activeSample = -1;
+    activeSampleOutput = '';
+    els.stdinInput.value = '';
+    updateSampleChips();
+    els.testVerdict.hidden = true;
+    els.expectedBox.hidden = true;
+    els.expectedBox.open = false;
+    els.expectedOutput.textContent = '';
+    saveDraftLater();
+    els.stdinInput.focus();
+  }
+
+  function showVerdict(actualOutput) {
+    if (activeSample < 0 || !activeSampleOutput) {
+      els.testVerdict.hidden = true;
+      return;
+    }
+    const pass = normalizeOutput(actualOutput) === normalizeOutput(activeSampleOutput);
+    els.testVerdict.hidden = false;
+    els.testVerdict.className = `tests__verdict ${pass ? 'is-pass' : 'is-fail'}`;
+    els.testVerdict.textContent = pass
+      ? '✓ 與範例輸出相符'
+      : '✗ 輸出與範例不同，請對照下方的預期輸出';
+  }
+
+  function renderCode(p) {
+    const reference = codeTab === 'reference';
+    const text = currentCodeText(p);
+    const lines = text.split('\n').length;
+
+    els.codeSource.textContent = reference
+      ? `參考解答 · ${lines} 行${p.solutionExtracted ? ' · 已整理原始檔' : ''}`
+      : `你原本繳交的檔案：${p.file} · ${p.encoding} 編碼 · ${lines} 行`;
+
+    els.loadCode.textContent = reference ? '載入參考解答' : '載入原始檔';
+    els.downloadOriginal.hidden = reference;
+
+    els.codeTabs.querySelectorAll('[data-code-tab]').forEach((tab) => {
+      const active = tab.dataset.codeTab === codeTab;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    els.modalCode.innerHTML = '';
+    delete els.modalCode.dataset.highlighted;
+    if (!els.codeWrap.hidden) {
+      els.modalCode.innerHTML = highlightCpp(text);
+      els.modalCode.dataset.highlighted = '1';
+    }
+  }
+
+  function loadCodeIntoEditor() {
+    const p = activeProblem();
+    if (!p) return;
+
+    const current = els.editor.value.trim();
+    if (current && current !== DEFAULT_CODE.trim()) {
+      const label = codeTab === 'reference' ? '參考解答' : '你原本的檔案';
+      if (!window.confirm(`要用${label}覆蓋你目前寫的程式碼嗎？`)) return;
+    }
+
+    els.editor.value = currentCodeText(p);
+    els.editor.scrollTop = 0;
+    updateGutter();
+    syncGutterScroll();
+    saveDraftNow();
+    toast(codeTab === 'reference' ? '已載入參考解答' : '已載入你原本的檔案');
+  }
+
+  function downloadOriginal() {
+    const p = activeProblem();
+    if (!p) return;
+    const safeTitle = p.title.replace(/[\\/:*?"<>|\s]+/g, '_');
+    downloadText(`${p.id}_原始檔_${safeTitle}.cpp`, p.code);
+  }
+
+  function importCodeFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      els.editor.value = String(reader.result || '');
+      els.editor.scrollTop = 0;
+      updateGutter();
+      syncGutterScroll();
+      saveDraftNow();
+      toast(`已匯入 ${file.name}`);
+    };
+    reader.onerror = () => toast('讀取檔案失敗');
+    reader.readAsText(file, 'utf-8');
+  }
+
 
   async function initRunAvailability() {
     if (location.protocol !== 'http:' && location.protocol !== 'https:') {
@@ -881,6 +1105,7 @@ int main()
   }
 
   function renderRunResult(result) {
+    els.testVerdict.hidden = true;
     if (!result || typeof result !== 'object') {
       showOutput(outputBlock('錯誤', '收到無法辨識的回應。', 'error'));
       els.outputMeta.textContent = '';
@@ -933,6 +1158,7 @@ int main()
       );
     }
     showOutput(html);
+    showVerdict(result.stdout);
   }
 
   async function runCode() {
@@ -1247,23 +1473,6 @@ int main()
     editor.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  function loadSolutionIntoEditor() {
-    const p = activeProblem();
-    if (!p) return;
-
-    const current = els.editor.value.trim();
-    if (current && current !== DEFAULT_CODE.trim()) {
-      if (!window.confirm('要用參考解答覆蓋你目前寫的程式碼嗎？')) return;
-    }
-
-    els.editor.value = p.solution || p.code;
-    els.editor.scrollTop = 0;
-    updateGutter();
-    syncGutterScroll();
-    saveDraftNow();
-    toast('已載入參考解答');
-  }
-
   function clearEditor() {
     if (els.editor.value.trim() && !window.confirm('確定要清空編輯區嗎？')) return;
     els.editor.value = '';
@@ -1272,13 +1481,8 @@ int main()
     els.editor.focus();
   }
 
-  function downloadEditorCode() {
-    const p = activeProblem();
-    if (!p) return;
-
-    const safeTitle = p.title.replace(/[\\/:*?"<>|\s]+/g, '_');
-    const filename = `${p.id}_${safeTitle}.cpp`;
-    const blob = new Blob([els.editor.value], { type: 'text/plain;charset=utf-8' });
+  function downloadText(filename, text) {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -1287,6 +1491,15 @@ int main()
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function downloadEditorCode() {
+    const p = activeProblem();
+    if (!p) return;
+
+    const safeTitle = p.title.replace(/[\\/:*?"<>|\s]+/g, '_');
+    const filename = `${p.id}_${safeTitle}.cpp`;
+    downloadText(filename, els.editor.value);
     toast(`已下載 ${filename}`);
   }
 
@@ -1371,7 +1584,7 @@ int main()
 
       const opening = els.codeWrap.hidden;
       if (opening && !els.modalCode.dataset.highlighted) {
-        els.modalCode.innerHTML = highlightCpp(p.solution || p.code);
+        els.modalCode.innerHTML = highlightCpp(currentCodeText(p));
         els.modalCode.dataset.highlighted = '1';
       }
 
@@ -1385,7 +1598,7 @@ int main()
       const p = problems.find((item) => item.id === activeModalId);
       if (!p) return;
 
-      const displayCode = p.solution || p.code;
+      const displayCode = currentCodeText(p);
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(displayCode);
@@ -1431,16 +1644,51 @@ int main()
       }
     });
 
-    els.stdinInput.addEventListener('input', saveDraftLater);
+    els.stdinInput.addEventListener('input', () => {
+      saveDraftLater();
+      if (suppressStdinReset) return;
+      if (activeSample !== -1 || activeSampleOutput) {
+        activeSample = -1;
+        activeSampleOutput = '';
+        updateSampleChips();
+        els.testVerdict.hidden = true;
+        els.expectedBox.hidden = true;
+        els.expectedBox.open = false;
+      }
+    });
+
+    els.testSamples.addEventListener('click', (event) => {
+      const chip = event.target.closest('[data-sample]');
+      if (!chip) return;
+      applySample(Number(chip.dataset.sample));
+    });
+    els.randomTest.addEventListener('click', randomTest);
+    els.clearTest.addEventListener('click', clearTest);
 
     els.runCode.addEventListener('click', runCode);
     els.runInteractive.addEventListener('click', runInteractive);
     els.terminalStop.addEventListener('click', () => stopTerminal(false));
     window.addEventListener('resize', fitTerminal);
-    els.loadSolution.addEventListener('click', loadSolutionIntoEditor);
     els.clearCode.addEventListener('click', clearEditor);
     els.downloadCode.addEventListener('click', downloadEditorCode);
+    els.downloadOriginal.addEventListener('click', downloadOriginal);
     els.clearOutput.addEventListener('click', resetOutput);
+
+    els.loadCode.addEventListener('click', loadCodeIntoEditor);
+    els.codeTabs.addEventListener('click', (event) => {
+      const tab = event.target.closest('[data-code-tab]');
+      if (!tab) return;
+      codeTab = tab.dataset.codeTab === 'original' ? 'original' : 'reference';
+      const p = activeProblem();
+      if (p) renderCode(p);
+    });
+
+    els.importCode.addEventListener('click', () => els.importFile.click());
+    els.importFile.addEventListener('change', () => {
+      const file = els.importFile.files && els.importFile.files[0];
+      importCodeFile(file);
+      els.importFile.value = '';
+    });
 
     document.addEventListener('keydown', (event) => {
       const tag = (event.target.tagName || '').toLowerCase();
