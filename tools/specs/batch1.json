@@ -1,0 +1,68 @@
+{
+  "L01-02": {
+    "samples": [{ "name": "5×5 空心牆", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L01-04": {
+    "samples": [
+      { "name": "五筆傷害", "input": "10 25 63 18 42\n" },
+      { "name": "含小數", "input": "5.5 7.25 63 0.5 42\n" }
+    ],
+    "gen": { "type": "fixed", "count": 5, "min": 1, "max": 500 }
+  },
+  "L01-05": {
+    "samples": [{ "name": "五把武器強化", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L02-01": {
+    "samples": [{ "name": "打倒木頭人升到 LV.5", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L02-03": {
+    "samples": [{ "name": "架子上的五瓶藥水", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L02-04": {
+    "samples": [{ "name": "5 層數字三角", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L03-01": {
+    "samples": [
+      { "name": "五筆傷害", "input": "10 25 63 15 42\n" },
+      { "name": "全部相同", "input": "20 20 20 20 20\n" }
+    ],
+    "gen": { "type": "fixed", "count": 5, "min": 0, "max": 200 }
+  },
+  "L03-02": {
+    "samples": [
+      { "name": "n = 3", "input": "3\n" },
+      { "name": "n = 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 2, "max": 6 }
+  },
+  "L03-03": {
+    "samples": [
+      { "name": "塔高 4", "input": "4\n" },
+      { "name": "塔高 1", "input": "1\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L04-01": {
+    "samples": [
+      { "name": "n = 3", "input": "3\n" },
+      { "name": "n = 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 6 }
+  },
+  "L04-03": {
+    "samples": [{ "name": "100 元買蘋果", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L04-04": {
+    "samples": [
+      { "name": "邊長 3", "input": "3\n" },
+      { "name": "邊長 5", "input": "5\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 8 }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "L15-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 7", "input": "7\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 11 }
+  },
+  "L16-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 15, "odd": true }
+  },
+  "L17-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 7", "input": "7\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 15, "odd": true }
+  },
+  "L18-01": {
+    "samples": [
+      { "name": "同花順對順子", "input": "SA SK SQ SJ ST H9 H8 H7 H6 H5\n" },
+      { "name": "鐵支對葫蘆", "input": "CA DA HA SA C2 CK DK HK SK D3\n" },
+      { "name": "一對點數相同比踢腳", "input": "S9 H9 DA CK S7 D9 C9 CA HQ S8\n" },
+      { "name": "完全相同平手", "input": "SA HK DQ CJ S9 HA SK CQ DJ H9\n" }
+    ],
+    "gen": { "type": "pokerCards", "rounds": 2 }
+  },
+  "L18-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 7", "input": "7\n" },
+      { "name": "非法輸入 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 5, "max": 11, "odd": true }
+  },
+  "L19-01": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 7", "input": "7\n" },
+      { "name": "非法輸入 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 5, "max": 15, "odd": true }
+  },
+  "L19-02": {
+    "samples": [
+      {
+        "name": "標準牌堆 2 回合",
+        "input": "12345\nS2 S3 S4 S5 S6 S7 S8 S9 ST SJ SQ SK SA H2 H3 H4 H5 H6 H7 H8 H9 HT HJ HQ HK HA D2 D3 D4 D5 D6 D7 D8 D9 DT DJ DQ DK DA C2 C3 C4 C5 C6 C7 C8 C9 CT CJ CQ CK CA\n2\n"
+      }
+    ],
+    "gen": { "type": "pokerDeck" }
+  },
+  "L20-01": {
+    "samples": [
+      {
+        "name": "三個座標點",
+        "input": "3\n0 0\n3 4\n6 8\n2.5\n"
+      },
+      {
+        "name": "兩組測資",
+        "input": "4\n0 0\n1 0\n1 1\n0 1\n1.2\n2\n0 0\n1 1\n3.0\n"
+      }
+    ],
+    "gen": { "type": "pointCases", "casesMin": 1, "casesMax": 2, "nMin": 2, "nMax": 5, "min": 0, "max": 20 }
+  },
+  "L20-02": {
+    "samples": [
+      { "name": "階梯 4", "input": "4\n" },
+      { "name": "階梯 5", "input": "5\n" },
+      { "name": "非正整數", "input": "0\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L21-01": {
+    "samples": [
+      { "name": "多筆 n", "input": "0\n1\n5\n10\n" },
+      { "name": "較大的 n", "input": "20\n50\n" }
+    ],
+    "gen": { "type": "int", "min": 0, "max": 500, "repeat": { "min": 2, "max": 4 } }
+  },
+  "L21-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 3", "input": "3\n" },
+      { "name": "非法輸入 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9, "odd": true }
+  },
+  "L22-01": {
+    "samples": [
+      { "name": "含數字 2", "input": "12 202 222 0\n" },
+      { "name": "沒有數字 2", "input": "5 99 1000 0\n" }
+    ],
+    "gen": { "type": "untilZero", "nMin": 1, "nMax": 8, "min": 1, "max": 9999 }
+  }
+}

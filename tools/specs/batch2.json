@@ -1,0 +1,67 @@
+{
+  "L05-01": {
+    "samples": [
+      { "name": "範圍 5", "input": "5\n" },
+      { "name": "範圍 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 15, "odd": true }
+  },
+  "L05-04": {
+    "samples": [{ "name": "放入第一個空格", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L06-03": {
+    "samples": [
+      { "name": "邊長 5", "input": "5\n" },
+      { "name": "邊長 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 9, "odd": true }
+  },
+  "L06-04": {
+    "samples": [
+      { "name": "使用藥水 (y)", "input": "y\n" },
+      { "name": "不使用藥水 (n)", "input": "n\n" }
+    ],
+    "gen": { "type": "choice", "values": ["y", "n", "Y", "N"] }
+  },
+  "L07-04": {
+    "samples": [{ "name": "武器價目表", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L08-01": {
+    "samples": [{ "name": "地下城 1F", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L08-02": {
+    "samples": [
+      { "name": "邊長 3", "input": "3\n" },
+      { "name": "邊長 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 2, "max": 8 }
+  },
+  "L08-03": {
+    "samples": [
+      { "name": "五顆試煉石", "input": "80 77 90 100 65\n" },
+      { "name": "邊界值 70", "input": "69 71 70 0 50\n" }
+    ],
+    "gen": { "type": "fixed", "count": 5, "min": 1, "max": 100 }
+  },
+  "L09-01": {
+    "samples": [
+      { "name": "N = 20", "input": "20\n" },
+      { "name": "N = 10", "input": "10\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 100 }
+  },
+  "L09-04": {
+    "samples": [{ "name": "20 回合", "input": "" }],
+    "gen": { "type": "none" }
+  },
+  "L10-01": {
+    "samples": [
+      { "name": "五位冒險者", "input": "5\n85 75\n80 71\n90 90\n60 80\n81 70\n" },
+      { "name": "全部優秀", "input": "3\n95 88\n82 72\n99 100\n" }
+    ],
+    "gen": { "type": "pairs", "nMin": 1, "nMax": 8, "min": 40, "max": 100 }
+  }
+}

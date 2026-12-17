@@ -1,0 +1,26 @@
+{
+  "L31-01": {
+    "samples": [
+      { "name": "abracadabra", "input": "abracadabra\n" },
+      { "name": "banana", "input": "banana\n" },
+      { "name": "沒有 a", "input": "xyz\n" }
+    ],
+    "gen": { "type": "word", "lenMin": 1, "lenMax": 20, "alphabet": "aaabcxyz" }
+  },
+  "L32-01": {
+    "samples": [
+      { "name": "racecar", "input": "racecar\n" },
+      { "name": "level", "input": "level\n" },
+      { "name": "hello", "input": "hello\n" },
+      { "name": "單一字元", "input": "a\n" }
+    ],
+    "gen": { "type": "palindromeWord", "lenMin": 1, "lenMax": 12, "alphabet": "abcxyz", "nonChance": 0.4 }
+  },
+  "bonus-01": {
+    "samples": [
+      { "name": "高度 3", "input": "3\n" },
+      { "name": "高度 5", "input": "5\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  }
+}

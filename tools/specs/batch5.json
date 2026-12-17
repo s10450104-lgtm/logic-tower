@@ -1,0 +1,89 @@
+{
+  "L22-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 3", "input": "3\n" },
+      { "name": "非法輸入 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 11, "odd": true }
+  },
+  "L23-01": {
+    "samples": [
+      { "name": "大小 3", "input": "3\n" },
+      { "name": "大小 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L23-02": {
+    "samples": [
+      { "name": "多筆迴文判斷", "input": "121\n123\n1221\n10\n0\n" },
+      { "name": "個位數與重複測試", "input": "7\n1001\n110\n0\n" }
+    ],
+    "gen": { "type": "untilZero", "nMin": 2, "nMax": 6, "min": 1, "max": 99999 }
+  },
+  "L24-01": {
+    "samples": [
+      { "name": "87 的迴文旅程", "input": "87\n56\n19\n0\n" },
+      { "name": "已經是迴文", "input": "77\n4884\n0\n" }
+    ],
+    "gen": { "type": "untilZero", "nMin": 1, "nMax": 5, "min": 1, "max": 50 }
+  },
+  "L24-02": {
+    "samples": [
+      { "name": "大小 4", "input": "4\n" },
+      { "name": "大小 5", "input": "5\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L25-01": {
+    "samples": [
+      { "name": "多組 GCD", "input": "12 18\n15 25\n7 13\n0 0\n" },
+      { "name": "相同與倍數", "input": "100 75\n36 36\n48 16\n0 0\n" }
+    ],
+    "gen": { "type": "pairsUntilZero", "nMin": 2, "nMax": 5, "min": 1, "max": 500 }
+  },
+  "L25-02": {
+    "samples": [
+      { "name": "大小 4", "input": "4\n" },
+      { "name": "大小 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L26-01": {
+    "samples": [
+      { "name": "多組 LCM", "input": "4 6\n12 18\n7 5\n0 0\n" },
+      { "name": "相同與倍數", "input": "9 9\n48 16\n6 8\n0 0\n" }
+    ],
+    "gen": { "type": "pairsUntilZero", "nMin": 2, "nMax": 5, "min": 1, "max": 200 }
+  },
+  "L27-01": {
+    "samples": [
+      { "name": "最大值在中間", "input": "12 45 78 23 56\n" },
+      { "name": "全為負數", "input": "-5 -2 -9 -7 -4\n" }
+    ],
+    "gen": { "type": "fixed", "count": 5, "min": -100, "max": 100 }
+  },
+  "L28-01": {
+    "samples": [
+      { "name": "反轉五個數字", "input": "5\n1 2 3 4 5\n" },
+      { "name": "只有一個數字", "input": "1\n99\n" }
+    ],
+    "gen": { "type": "array", "nMin": 1, "nMax": 10, "min": -100, "max": 100 }
+  },
+  "L29-01": {
+    "samples": [
+      { "name": "找到目標", "input": "5\n10 20 30 40 50\n30\n" },
+      { "name": "重複出現取第一個", "input": "6\n5 7 5 9 5 1\n5\n" },
+      { "name": "找不到目標", "input": "4\n1 2 3 4\n9\n" }
+    ],
+    "gen": { "type": "searchTarget", "nMin": 1, "nMax": 10, "min": 0, "max": 100, "hitChance": 0.75 }
+  },
+  "L30-01": {
+    "samples": [
+      { "name": "十個數字排序", "input": "10\n34 12 78 5 99 23 1 67 45 8\n" },
+      { "name": "已排序與重複", "input": "6\n1 2 2 3 4 5\n" },
+      { "name": "只有一個數字", "input": "1\n42\n" }
+    ],
+    "gen": { "type": "array", "nMin": 1, "nMax": 20, "min": -50, "max": 50 }
+  }
+}

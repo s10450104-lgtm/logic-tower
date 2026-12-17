@@ -14,6 +14,13 @@ const webDir = path.join(root, 'web');
 const outDir = path.join(webDir, 'data');
 const outFile = path.join(outDir, 'problems.js');
 
+// 修正／補齊後的參考解答（不覆蓋原始 .cpp）
+const referencesDir = path.join(__dirname, 'references');
+const referenceIndexFile = path.join(referencesDir, 'index.json');
+const REFERENCE_MAP = fs.existsSync(referenceIndexFile)
+  ? JSON.parse(fs.readFileSync(referenceIndexFile, 'utf8'))
+  : {};
+
 const CATEGORIES = [
   { id: 'basics',     name: '基礎與條件',       color: '#7dd3fc' },
   { id: 'loops',      name: '迴圈與圖形',       color: '#fbbf24' },
@@ -409,6 +416,13 @@ for (const file of files) {
   const category = CATEGORIES.find((c) => c.id === categoryId);
   const difficulty = getDifficulty(meta.level);
   const solution = extractSolution(text);
+  const reference = REFERENCE_MAP[file]
+    ? fs
+        .readFileSync(path.join(referencesDir, REFERENCE_MAP[file]), 'utf8')
+        .replace(/\r\n/g, '\n')
+        .replace(/[ \t]+$/gm, '')
+        .replace(/\n+$/, '')
+    : solution.code;
 
   const id = meta.bonus ? 'bonus' : `L${String(meta.level).padStart(2, '0')}${meta.variant ? `-${meta.variant}` : ''}`;
 
@@ -429,6 +443,7 @@ for (const file of files) {
     tags: collectTags(meta.title, `${statement}\n${hint}`, categoryId),
     code: text.replace(/\r\n/g, '\n'),
     solution: solution.code,
+    reference,
     solutionExtracted: solution.extracted,
     file,
     encoding,

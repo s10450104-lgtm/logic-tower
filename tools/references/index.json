@@ -1,0 +1,11 @@
+{
+  "關卡07---虛空之眼.cpp": "void-eye.cpp",
+  "關卡11---十字封印(升級版).cpp": "magic-seal.cpp",
+  "關卡12---商會的金幣算盤.cpp": "business-number.cpp",
+  "關卡16---平衡之秤.cpp": "balanced-scale.cpp",
+  "關卡17---迴文之鏡：結構拆解.cpp": "mirror-number.cpp",
+  "關卡01---戰鬥數據分析師.cpp": "battle-analyst.cpp",
+  "關卡03---地圖鏡像轉移.cpp": "map-mirror.cpp",
+  "關卡09---神祕的公會密碼.cpp": "guild-password.cpp",
+  "關卡13---時空局的平移引擎.cpp": "chrono-shift.cpp"
+}

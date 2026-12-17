@@ -175,7 +175,8 @@
           <div class="practice__head">
             <h3 id="practice-title" class="section-title"><span>練習區</span></h3>
             <div class="practice__tools">
-              <button class="btn btn--small btn--ghost" id="load-solution" type="button">載入範例</button>
+              <button class="btn btn--small btn--ghost" id="import-code" type="button">匯入 .cpp</button>
+              <input id="import-file" type="file" accept=".cpp,.cc,.cxx,.txt" hidden>
               <button class="btn btn--small btn--ghost" id="download-code" type="button">下載 .cpp</button>
               <button class="btn btn--small btn--ghost" id="clear-code" type="button">清空</button>
             </div>
@@ -190,11 +191,29 @@
               placeholder="在這裡寫你的 C++ 程式…"></textarea>
           </div>
 
-          <details class="stdin-box" id="stdin-box">
-            <summary>測試輸入（程式需要的 stdin）</summary>
+          <section class="tests" aria-labelledby="tests-title">
+            <div class="tests__head">
+              <h3 id="tests-title" class="section-title"><span>測試資料</span></h3>
+              <div class="tests__tools">
+                <button class="btn btn--small btn--ghost" id="random-test" type="button">隨機測資</button>
+                <button class="btn btn--small btn--ghost" id="clear-test" type="button">清空</button>
+              </div>
+            </div>
+
+            <div class="tests__samples" id="test-samples" hidden></div>
+            <p class="tests__note" id="tests-note" hidden></p>
+
+            <label class="tests__label" for="stdin-input">輸入（程式需要的 stdin，CPE 風格）</label>
             <textarea id="stdin-input" spellcheck="false" autocomplete="off"
               placeholder="例如：&#10;5&#10;3 8&#10;（如果程式不需要輸入，留空即可）"></textarea>
-          </details>
+
+            <p class="tests__verdict" id="test-verdict" hidden></p>
+
+            <details class="tests__expected" id="expected-box" hidden>
+              <summary>預期輸出（點開對照）</summary>
+              <pre id="expected-output"></pre>
+            </details>
+          </section>
 
           <div class="practice__foot">
             <button class="btn btn--primary" id="run-code" type="button" disabled>
@@ -232,11 +251,19 @@
 
         <section class="code-section" aria-labelledby="code-title">
           <div class="code-section__head">
-            <h3 id="code-title" class="section-title"><span>參考程式碼</span></h3>
-            <div class="code-section__actions">
-              <button class="btn btn--small" id="toggle-code" type="button" aria-expanded="false">顯示程式碼</button>
-              <button class="btn btn--small btn--ghost" id="copy-code" type="button" hidden>複製</button>
+            <h3 id="code-title" class="section-title"><span>程式碼</span></h3>
+            <div class="code-tabs" id="code-tabs" role="tablist" aria-label="程式碼來源">
+              <button class="code-tab is-active" type="button" role="tab" aria-selected="true"
+                data-code-tab="reference">參考解答</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false"
+                data-code-tab="original">我原本的檔案</button>
             </div>
+          </div>
+          <div class="code-section__actions">
+            <button class="btn btn--small" id="toggle-code" type="button" aria-expanded="false">顯示程式碼</button>
+            <button class="btn btn--small btn--ghost" id="load-code" type="button">載入到編輯器</button>
+            <button class="btn btn--small btn--ghost" id="copy-code" type="button" hidden>複製</button>
+            <button class="btn btn--small btn--ghost" id="download-original" type="button">下載原始檔</button>
           </div>
           <p class="code-section__note" id="code-source"></p>
           <div class="code-wrap" id="code-wrap" hidden>
@@ -264,6 +291,8 @@
   <script src="vendor/xterm/xterm.js"></script>
   <script src="vendor/xterm/addon-fit.js"></script>
   <script src="data/problems.js"></script>
+  <script src="data/testgen.js"></script>
+  <script src="data/tests.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

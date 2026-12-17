@@ -1,0 +1,103 @@
+{
+  "L10-02": {
+    "samples": [
+      { "name": "高度 4", "input": "4\n" },
+      { "name": "高度 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 9 }
+  },
+  "L11-04": {
+    "samples": [
+      { "name": "同月天數", "input": "2024 1 1 2024 1 10\n" },
+      { "name": "跨閏年二月", "input": "2024 2 28 2024 3 1\n" },
+      { "name": "跨年", "input": "2023 12 31 2024 1 2\n" },
+      { "name": "日期反序", "input": "2024 1 10 2024 1 1\n" },
+      { "name": "不存在的日期", "input": "2023 2 29 2023 3 1\n" }
+    ],
+    "gen": { "type": "datePairNums", "yearMin": 2000, "yearMax": 2030 }
+  },
+  "L12-02": {
+    "samples": [
+      { "name": "十五顆強化石", "input": "1 2 3 4 5 1 2 3 4 5 0 6 7 5 5\n" },
+      { "name": "大量廢料", "input": "0 0 0 6 7 8 9 0 10 11 12 1 1 2 3\n" }
+    ],
+    "gen": { "type": "fixed", "count": 15, "min": 0, "max": 7 }
+  },
+  "L12-04": {
+    "samples": [
+      { "name": "範圍 4", "input": "4\n" },
+      { "name": "範圍 3", "input": "3\n" }
+    ],
+    "gen": { "type": "int", "min": 2, "max": 10 }
+  },
+  "L12B-01": {
+    "samples": [
+      { "name": "正負數與零", "input": "1234567\n-1234567\n100\n0\n5\n" },
+      { "name": "大數與負一", "input": "999999999\n-1\n" }
+    ],
+    "gen": { "type": "int", "min": -100000000, "max": 100000000, "repeat": { "min": 2, "max": 5 } }
+  },
+  "L13-01": {
+    "samples": [
+      { "name": "傷兵分級", "input": "10 59 60 75 89 90 100 0 101 45\n" },
+      { "name": "全部輕傷", "input": "0 1 20 30 40 50 51 52 58 59\n" }
+    ],
+    "gen": { "type": "fixed", "count": 10, "min": 0, "max": 100 }
+  },
+  "L13-02": {
+    "samples": [
+      { "name": "聖劍加三刀", "input": "2\n1\n1\n1\n" },
+      { "name": "五刀普攻", "input": "1\n1\n1\n1\n1\n" }
+    ],
+    "gen": {
+      "type": "choice",
+      "values": [
+        "1\n1\n1\n1\n1",
+        "2\n1\n1\n1",
+        "1\n1\n1\n2\n1",
+        "3\n2\n1\n1\n1"
+      ]
+    }
+  },
+  "L13-03": {
+    "samples": [
+      { "name": "往後一天", "input": "2024-01-01 1\n" },
+      { "name": "跨閏年二月", "input": "2024-02-28 2\n" },
+      { "name": "跨年", "input": "2023-12-31 1\n" },
+      { "name": "往前一天", "input": "2023-03-01 -1\n" },
+      { "name": "1900 不是閏年", "input": "1900-02-29 0\n" },
+      { "name": "2000 是閏年", "input": "2000-02-29 0\n" }
+    ],
+    "gen": { "type": "dateMove", "yearMin": 1990, "yearMax": 2100, "min": -400, "max": 400 }
+  },
+  "L13-04": {
+    "samples": [
+      { "name": "範圍 4", "input": "4\n" },
+      { "name": "範圍 3", "input": "3\n" },
+      { "name": "範圍 1", "input": "1\n" }
+    ],
+    "gen": { "type": "int", "min": 1, "max": 8 }
+  },
+  "L14-01": {
+    "samples": [
+      { "name": "2024 年 2 月 (閏年)", "input": "2024-02\n" },
+      { "name": "2026 年 12 月", "input": "2026-12\n" },
+      { "name": "2023 年 1 月", "input": "2023-01\n" }
+    ],
+    "gen": { "type": "yearMonth", "yearMin": 2000, "yearMax": 2030 }
+  },
+  "L14-02": {
+    "samples": [
+      { "name": "大小 5", "input": "5\n" },
+      { "name": "大小 4", "input": "4\n" }
+    ],
+    "gen": { "type": "int", "min": 3, "max": 9 }
+  },
+  "L15-01": {
+    "samples": [
+      { "name": "多筆光棍數", "input": "123\n407\n112\n100\n0\n-123\n-112\n" },
+      { "name": "重複數字", "input": "1122\n1023456789\n1000000000\n987654321\n" }
+    ],
+    "gen": { "type": "int", "min": -100000, "max": 100000, "repeat": { "min": 3, "max": 6 } }
+  }
+}
